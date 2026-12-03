@@ -58,6 +58,7 @@ h3 small{font-weight:600;color:var(--dim)}
 .det{font-size:12px;color:#3a3f5a;line-height:1.55}
 .det .k{color:var(--dim);display:inline-block;width:46px}
 .empty{font-size:12px;color:var(--dim);padding:6px 2px;line-height:1.5}
+.forge .fbar{height:8px;border-radius:99px;background:#eef2f8;overflow:hidden;margin:4px 0 8px}.forge .fbar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f43,#ff6b6b);border-radius:99px}
 .fun{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fun span{background:var(--panel2);border-radius:10px;padding:6px 4px;font-size:11.5px;font-weight:700;text-align:center}
 .go{margin-top:9px;width:100%;background:#fff6d6;color:#3a2a00;border:0;border-radius:12px;padding:8px;font:800 12px inherit;font-family:inherit;cursor:pointer}.go:hover{background:#ffeaa8}
 .gh{margin-left:4px;flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--panel2);color:var(--sky);font-weight:800;font-size:13px;text-decoration:none}.gh:hover{background:#dff0ff}
@@ -818,7 +819,7 @@ function drawChar(c,a,t){const [x,y]=a.pos;const walking=a.path&&a.path.length>0
   box(c,x-.015,y-.015,x+.015,y+.015,23+bob,5,'#555555');box(c,x-.04,y-.04,x+.04,y+.04,28+bob,2,(Math.floor(t/400)%2)?col:'#ffffff')}
  else{box(c,x-.14,y-.14,x+.14,y+.14,5+bob,9,col);arm(-1,.17,6,col);hand=arm(1,.17,6,col);
   box(c,x-.15,y-.15,x+.15,y+.15,14+bob,9,'#f3cba4');
-  const hair=a.kind==='cloud'?'#b38bff':shade(col,-.45);box(c,x-.16,y-.16,x+.16,y+.16,22+bob,3,hair);
+  const hair=a.kind==='cloud'?'#b38bff':a.kind==='forge'?'#ff9f43':shade(col,-.45);box(c,x-.16,y-.16,x+.16,y+.16,22+bob,3,hair);
   fq(c,x,y,.15,d,-.15,.15,20+bob,22+bob,hair);
   fq(c,x,y,.15,d,-.08,-.04,16.5+bob,18.5+bob,'#222222');fq(c,x,y,.15,d,.04,.08,16.5+bob,18.5+bob,'#222222')}
  if(wp&&wp.item)drawItem(c,wp.item,hand,x,y,d,lat,bob,col)}
@@ -1757,7 +1758,7 @@ function facLabels(t){const ph=!!UI.m,full=!ph||cam.s>.65,used=[];
   const w=pill(p[0],p[1],nm,sel?'#2a2e45':'rgba(255,255,255,.96)',sel?'#ffffff':'#2a2e45',a.color,fs);
   let ic=ROOMS[roomOf(a)].ic,bg='#ffffff';
   if(a.status==='idle')ic=a.leaving?'🧳':a.act?ACT_IC[a.act.type]:'💤';if(a.status==='waiting'){ic='❗';bg=(Math.floor(t/300)%2)?'#ffcb47':'#fff1c2'}if(a.status==='failed'){ic='❌';bg='#ffd1d6'}if(a.conflict){ic='⚠️';bg=(Math.floor(t/250)%2)?'#ff5d6c':'#ffd1d6'}
-  if(a.kind==='actions')pill(p[0]-w/2-12,p[1],'⚙','#2a3350','#c4cbd8',null,10);if(a.kind==='cloud')pill(p[0]-w/2-12,p[1],'☁','#3a2d66','#d9c8ff',null,10);
+  if(a.kind==='actions')pill(p[0]-w/2-12,p[1],'⚙','#2a3350','#c4cbd8',null,10);if(a.kind==='cloud')pill(p[0]-w/2-12,p[1],'☁','#3a2d66','#d9c8ff',null,10);if(a.kind==='forge')pill(p[0]-w/2-12,p[1],'🔨','#5a3410','#ffd9b0',null,10);
   pill(p[0]+w/2+14,p[1],ic,bg,'#111',null,12);
   let yy=p[1]-22;if(a.conflict){pill(p[0],yy,'충돌: '+a.conflict,'#ff5d6c','#fff',null,10);yy-=22}
   else if(sel&&a.detail){pill(p[0],yy,a.detail.slice(0,40),'rgba(198,244,50,.95)','#18200a',null,10);yy-=22}
@@ -1935,7 +1936,7 @@ let civicReadyAt=0;
    사이드바·헤더
    ========================================================= */
 const ST_TXT={working:['작업 중','w'],waiting:['대기','q'],idle:['휴식',''],failed:['실패','x'],done:['완료','']};
-const KIND_TXT={local:'내 PC',actions:'GitHub Actions',cloud:'클라우드'};
+const KIND_TXT={local:'내 PC',actions:'GitHub Actions',cloud:'클라우드',forge:'순찰대 (repo-forge)'};
 function dayChip(){const ph=PHASE[dayPhase()];return '<div class="st btn" id="dayBtn" title="눌러서 낮/노을/밤 바꾸기">'+ph.ico+' '+hhmm(Date.now())+' <em>'+(dayMode==='auto'?'자동':ph.name)+'</em></div>'}
 function stat(col,label,val){return '<div class="st"><i style="background:'+col+'"></i><em>'+label+'</em>'+val+'</div>'}
 /* GitHub 바로가기: 기록·방·에이전트에서 해당 저장소 페이지로 */
@@ -1980,7 +1981,7 @@ function renderUI(){const all=[...agents.values()];const working=all.filter(a=>a
   $('panel').innerHTML=bldCard()+facCard()+'<div class="card"><h3>지금 바쁜 저장소 <small>눌러서 들어가기</small></h3>'+list.map(({r,n,a})=>{
     const w=a.find(x=>x.status==='working');const sub=n?(n+'명 · '+(w?ROOMS[roomOf(w)].n+'에서 '+(w.detail||''):'대기 중')):'마지막 푸시 '+ago(r.pushedAt);
     return '<div class="row" data-repo="'+esc(r.id)+'"><div class="av bld" style="background:'+roofColor(r)+'">'+(n?'🏭':'🏠')+'</div><div class="rt"><b>'+esc(r.name)+'</b><span>'+esc(sub)+'</span></div>'+(n?'<span class="bd w">'+n+'</span>':'')+(GH_OK(r.url)?ghA(r.url,'↗','gh'):'')+'</div>'}).join('')+'</div>'+
-   rulesCard()+funCard(true)+'<div class="card"><h3>최근 활동</h3><div class="feed">'+feedHTML(logs.slice(0,14),true)+'</div></div>'}
+   forgeCard()+rulesCard()+funCard(true)+'<div class="card"><h3>최근 활동</h3><div class="feed">'+feedHTML(logs.slice(0,14),true)+'</div></div>'}
  else{const r=repos.get(openRepo);if(!r)return;const list=repoAgents(openRepo);$('ttl').textContent=r.name;$('sub').textContent=r.id;
   const w=list.filter(a=>a.status==='working').length,q=list.filter(a=>a.status==='waiting').length;
   $('stats').innerHTML=dayChip()+wxChip()+stat('#3ddc84','일하는 중',w)+stat('#ffb020','대기',q)+stat('#c6f432','완료',r.done||0)+stat('#9da3c2','에이전트',list.length);
@@ -2063,6 +2064,57 @@ async function connect(){
  let j=await tryState('');if(j)return useHelper('',j);
  j=await tryState(HELPER);if(j)return useHelper(HELPER,j);
  try{await startGitHubBrowser(pageUser())}catch(e){startDemo()}}
+
+/* =========================================================
+   repo-forge 순찰대: 관제탑(비공개)이 forge-feed 브랜치에 올리는 공개 피드를 읽어
+   진단가·장인·검수자가 실제로 일하는 저장소 공장에 나타나게 한다.
+   비공개 저장소는 피드에 이름 대신 해시(hid)로만 실린다 → 토큰·PC 도우미로 비공개 저장소가 보일 때만 이름이 풀린다.
+   ========================================================= */
+const FORGE={feed:null,seen:new Set(),hid:new Map(),hidN:-1,timer:null,first:true,cur:'',err:0};
+const FORGE_STAGE={audit:{n:'진단',ic:'🩺',who:'auditor',room:'lib',d:'기능·디자인·UX 진단 중'},build:{n:'구현',ic:'🛠',who:'smith',room:'dev',d:'개선 작업 중'},
+ review:{n:'검수',ic:'🔍',who:'reviewer',room:'verify',d:'관문 11개 검수 중'},ship:{n:'반영',ic:'📦',who:'smith',room:'ship',d:'PR·병합 중'}};
+const FORGE_WHO={auditor:'진단가',smith:'장인',reviewer:'검수자'};
+const FORGE_RES={merged:['병합','w'],'pr-open':['PR 대기','q'],skipped:['건너뜀','v'],failed:['실패','x']};
+function forgeUrl(){const q=new URLSearchParams(location.search).get('forge');if(q)return q;return 'https://raw.githubusercontent.com/'+(user||pageUser())+'/agent-town/forge-feed/feed.json'}
+async function forgeHid(id){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('repo-forge:'+id));return [...new Uint8Array(b)].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function forgeHidMap(){if(FORGE.hidN===repos.size||!(window.crypto&&crypto.subtle))return;FORGE.hidN=repos.size;
+ for(const id of repos.keys()){try{FORGE.hid.set(await forgeHid(id),id)}catch(e){}}}
+/* 피드 항목 → 이 화면에서 보이는 저장소 id (없으면 null = 비공개라 이름을 모름) */
+function forgeRepo(x){if(!x)return null;if(x.repo)return x.repo;return x.hid&&FORGE.hid.get(x.hid)||null}
+function forgeName(x){const id=forgeRepo(x);return id?shortName(id):'🔒 비공개 저장소'}
+function forgeClearAgents(keepRepo){for(const a of [...agents.values()])if(a.kind==='forge'&&a.repo!==keepRepo)apply({type:'agent-remove',id:a.id})}
+function forgeAgents(cur){const repo=forgeRepo(cur),st=cur&&FORGE_STAGE[cur.stage];
+ if(!st||!repo||!repos.has(repo)){forgeClearAgents(null);return}
+ forgeClearAgents(repo);
+ for(const who of ['auditor','smith','reviewer']){const on=st.who===who;
+  apply({type:'agent',agent:{id:'forge:'+who+':'+repo,repo,name:FORGE_WHO[who],kind:'forge',room:on?st.room:'lounge',status:on?'working':'idle',
+   detail:on?(cur.detail||st.d):(who==='reviewer'&&cur.stage!=='review'?'검수 차례를 기다리는 중':'다음 단계 대기'),url:cur.pr||undefined}})}}
+function forgeLogVisit(v,live){const repo=forgeRepo(v),r=FORGE_RES[v.result]||['기록','v'],t=Date.parse(v.at)||Date.now();
+ const sum=v.summary?' · '+v.summary.slice(0,60):'';
+ const text=v.result==='merged'?'🎉 순찰대 PR 병합'+sum:v.result==='pr-open'?'🔀 순찰대 PR 열림 (검토 대기)'+sum:v.result==='failed'?'❌ 순찰 실패'+sum:'⏭ 순찰 건너뜀'+sum;
+ const kind=v.result==='failed'?'fail':(v.result==='merged'||v.result==='pr-open')?'pr':'forge';
+ ghLog(repo,text,kind,live?Date.now():t,v.pr||undefined);
+ if(live&&repo&&v.result==='merged')apply({type:'fx',fx:{kind:'confetti',repo}});
+ if(live&&v.result==='merged')toast('🔨 순찰대가 '+forgeName(v)+' 업그레이드를 병합했어요',4200)}
+async function forgePoll(){let f;try{const r=await fetch(forgeUrl()+(forgeUrl().includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;f=await r.json()}catch(e){FORGE.err++;return}
+ FORGE.err=0;await forgeHidMap();FORGE.feed=f;
+ const vs=(f.visits||[]).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+ for(const v of vs){const k=v.at+'|'+(v.repo||v.hid);if(FORGE.seen.has(k))continue;FORGE.seen.add(k);
+  if(FORGE.first){if(Date.now()-Date.parse(v.at)<48*36e5)forgeLogVisit(v,false)}else forgeLogVisit(v,true)}
+ if(FORGE.first)logs.sort((a,b)=>b.t-a.t);
+ const c=f.current&&FORGE_STAGE[f.current.stage]?f.current:null,ck=c?(c.repo||c.hid)+'|'+c.stage:'';
+ if(ck!==FORGE.cur){if(c&&!FORGE.first){const st=FORGE_STAGE[c.stage];ghLog(forgeRepo(c),st.ic+' 순찰대 '+st.n+' 단계 · '+(c.detail||st.d),'forge')}FORGE.cur=ck}
+ forgeAgents(c);FORGE.first=false;uiDirty=true}
+function forgeStart(){if(mode==='demo'||FORGE.timer)return;forgePoll();FORGE.timer=setInterval(forgePoll,90000)}
+function forgeCard(){const f=FORGE.feed;if(!f)return '';const s=f.stats||{},tg=s.targets||0,vd=s.visited||0,pct=tg?Math.round(vd/tg*100):0,c=f.current&&FORGE_STAGE[f.current.stage]?f.current:null;
+ const now=c?(()=>{const st=FORGE_STAGE[c.stage],id=forgeRepo(c);return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'"':'')+'><div class="av bld" style="background:#ffe1c2">'+st.ic+'</div><div class="rt"><b>'+esc(forgeName(c))+'</b><span>'+st.n+' 단계 · '+esc(c.detail||st.d)+'</span></div><span class="bd w">진행 중</span></div>'})()
+  :'<div class="empty">지금은 쉬는 중 · 다음 순찰을 기다려요</div>';
+ const recent=(f.visits||[]).slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,5).map(v=>{const id=forgeRepo(v),r=FORGE_RES[v.result]||['기록','v'];
+  return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'"':'')+'><div class="rt"><b>'+esc(forgeName(v))+'</b><span>'+ago(Date.parse(v.at))+(v.summary?' · '+esc(v.summary):'')+'</span></div><span class="bd '+r[1]+'">'+r[0]+'</span>'+(GH_OK(v.pr)?ghA(v.pr,'↗','gh'):'')+'</div>'}).join('');
+ const ideas=f.ideas&&f.ideas.items&&f.ideas.items.length?'<div class="det" style="margin-top:8px"><span class="k">아이디어</span>'+f.ideas.items.map(i=>esc(i.name)).join(' · ')+'</div>':'';
+ return '<div class="card forge"><h3>🔨 순찰대 <small>repo-forge</small></h3><div class="fbar"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="det"><span class="k">한 바퀴</span>'+vd+' / '+tg+'곳 ('+pct+'%) · 병합 '+(s.merged||0)+' · PR '+(s.prOpen||0)+' · 건너뜀 '+(s.skipped||0)+'</div>'+
+  '<h3 style="margin-top:10px">지금</h3>'+now+(recent?'<h3 style="margin-top:10px">최근 순찰</h3>'+recent:'')+ideas+'</div>'}
 
 /* ---------- 데모 데이터 ---------- */
 const DEMO_REPOS=`tigerjk9.github.io|0|2026-11-12T00:31Z|HTML|닷커넥터의 지식과 경험의 발자국
@@ -2697,7 +2749,7 @@ addEventListener('resize',()=>{const w=VW,h=VH;resize();const ae=document.active
 qInit();resize();
 layoutTown();Object.assign(cam,fitCam(cityRect()));applyCam();
 function introCam(){const fit=fitCam(cityRect(),{yaw:Math.PI/4,pitch:.6});fit.dist*=.94;Object.assign(cam,{tx:fit.tx,ty:fit.ty,dist:fit.dist*2.3,yaw:Math.PI/4-1.15,pitch:1.18});animCam(fit,2800)}
-connect().then(introCam);
+connect().then(introCam).then(forgeStart);
 /* 터치 기기: 조작 안내를 터치용으로 바꾸고, 처음 한 번은 알림으로도 알려 준다 */
 let coarseUI=false;try{coarseUI=matchMedia('(pointer:coarse)').matches}catch(e){}
 if(coarseUI){$('hint').innerHTML='한 손가락으로 끌어 이동 · 두 손가락으로 확대·비틀어 회전 · 두 손가락을 함께 위아래로 밀면 기울기<br>두 번 톡: 전체 보기 · 건물을 길게 누르면 정보와 GitHub';
@@ -2705,7 +2757,7 @@ if(coarseUI){$('hint').innerHTML='한 손가락으로 끌어 이동 · 두 손�
  if(!seen)setTimeout(()=>toast('👆 두 손가락으로 확대·회전, 함께 위아래로 밀면 기울기 · 넓게 보기로 메뉴 숨기기',5000),7600)}
 requestAnimationFrame(frame);
 window.__town={disaster,repos,agents,findPath,SPOTS,SPAWN,blocked,enterRepo,goTown,apply,LIFE,startParty,goVacation,cam,civic,dispatch,flight,spawnWhale,fwShow,setWeather,THREE,scene,camera,renderer,get town(){return town},get view(){return view},set dayMode(v){dayMode=v},
- quality:()=>({tier:QA.tier,name:QT[QA.tier].n,auto:QA.auto,fps:QA.fps,fail:QA.fail.slice(),pr:renderer.getPixelRatio(),ms:QV.ms,bloom:QV.bl,shadow:QV.sh,fx:QV.fx,ov:DPR(),gpu:QA.gpu}),setQuality,QT,draw,ui:UI,setSheet};
+ quality:()=>({tier:QA.tier,name:QT[QA.tier].n,auto:QA.auto,fps:QA.fps,fail:QA.fail.slice(),pr:renderer.getPixelRatio(),ms:QV.ms,bloom:QV.bl,shadow:QV.sh,fx:QV.fx,ov:DPR(),gpu:QA.gpu}),setQuality,QT,draw,ui:UI,setSheet,forge:{poll:forgePoll,get feed(){return FORGE.feed}}};
 </script>
 </body>
 </html>
