@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "updated": "2026-12-06T03:57:31+09:00",
+ "stats": {
+  "targets": 107,
+  "visited": 12,
+  "merged": 8,
+  "prOpen": 3,
+  "skipped": 1,
+  "failed": 1
+ },
+ "current": null,
+ "visits": [
+  {
+   "at": "2026-12-04T01:08+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/riasec-career-cards",
+   "summary": "UX: 1~5 탭 답 버튼·키보드 단축키·한국어 어절 줄바꿈·입력 안내 (검수 1차 FAIL→수정→PASS)",
+   "pr": "https://github.com/tigerjk9/riasec-career-cards/pull/1",
+   "scores": "4,4,3"
+  },
+  {
+   "at": "2026-12-04T01:25+09:00",
+   "result": "failed",
+   "repo": "tigerjk9/teacher-claude-skills",
+   "summary": "접근 불가: 이 예약 작업 세션에 저장소 권한이 없음(add_repo 불가, HTTP 403) — 진단·변경 없음",
+   "pr": null,
+   "scores": null
+  },
+  {
+   "at": "2026-12-04T01:44+09:00",
+   "result": "skipped",
+   "repo": "tigerjk9/teacher-claude-skills",
+   "summary": "사용자 작업 중: 2026-12-03 23:36 KST 사람 커밋(48시간 이내) — 건너뜀",
+   "pr": null,
+   "scores": null
+  },
+  {
+   "at": "2026-12-04T02:02+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "61282a010e39"
+  },
+  {
+   "at": "2026-12-04T04:09+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "fbfcf49ace48"
+  },
+  {
+   "at": "2026-12-04T11:22+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "38e135a5d213"
+  },
+  {
+   "at": "2026-12-04T16:09+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Live-Artifact",
+   "summary": "기능: 보강 날짜 지면 404 복구 단계, 단축키 정리, 고정 헤더 scroll-margin, 흐름 -0p 표기 수정",
+   "pr": "https://github.com/tigerjk9/Live-Artifact/pull/2",
+   "scores": "3.5,4,3.5"
+  },
+  {
+   "at": "2026-12-04T21:17+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "24330e9b4aea"
+  },
+  {
+   "at": "2026-12-05T04:15+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "기능: tools 정적 도구 4종 — NE 휴대폰 표 넘침·md 표 깨짐, 지도 조사·남극 비교 가드, 복사 실패 안내, 아틀라스 메타 (Jekyll 빌드 불가로 tools/만 진단, 검수 PASS, pr-only)",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/7",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-05T11:35+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "4fdb03bffa83"
+  },
+  {
+   "at": "2026-12-05T16:14+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "c86c3ec6f38b"
+  },
+  {
+   "at": "2026-12-05T21:38+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "12e9660f7977"
+  },
+  {
+   "at": "2026-12-06T03:57+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Photo-Landmark-Explorer",
+   "summary": "UX: 사진 끌어놓기·형식/크기 검사, 분석 3단계 진행 표시, 오류·로딩 스크린리더 알림, index.css(어절 줄바꿈·포커스)",
+   "pr": "https://github.com/tigerjk9/Photo-Landmark-Explorer/pull/1",
+   "scores": "4,3,3"
+  }
+ ],
+ "ideas": null
+}
