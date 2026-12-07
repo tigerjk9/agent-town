@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#78d0f2">
-<title>코드 마을 · 에이전트 타운</title>
+<title>코드 시티 · 에이전트 타운</title>
 <style>
 :root{--bg:#78d0f2;--panel:rgba(255,255,255,.95);--panel2:#f1f5fb;--line:#e4e9f2;--text:#2a2e45;--mute:#6a7190;--dim:#a0a7bd;--lime:#c6f432;--accent:#4f9a2c;--warn:#e8940b;--bad:#ef4466;--ok:#1fae6c;--sky:#2b8fd6}
 *{box-sizing:border-box}
@@ -22,13 +22,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-famil
 .st{background:var(--panel2);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;display:flex;gap:6px;align-items:center}
 .st i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .st em{font-style:normal;color:var(--mute);font-weight:600}
+button.st{border:0;margin:0;color:inherit;font-family:inherit;line-height:inherit;letter-spacing:inherit;text-align:left;-webkit-appearance:none;appearance:none}
 .st.btn{pointer-events:auto;cursor:pointer;background:#fff6d6}.st.btn:hover{background:#ffeaa8}
 #back{position:fixed;left:16px;top:150px;z-index:6;display:none;background:#ffcb47;color:#3a2a00;border:0;border-radius:999px;padding:9px 16px;font:800 13px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(200,140,0,.3)}
 #back:hover{filter:brightness(1.05)}
 #side{position:fixed;right:14px;top:14px;bottom:14px;width:316px;z-index:5;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 #side>*{pointer-events:auto}
 .card{background:var(--panel);border-radius:18px;padding:13px;box-shadow:0 8px 24px rgba(30,70,120,.14)}
-#conn{font-size:12px;color:var(--mute)}#conn .lnk{color:var(--sky);font-weight:700;cursor:pointer;margin-left:4px}#conn code{background:var(--panel2);padding:1px 4px;border-radius:4px}
+#conn{font-size:12px;color:var(--mute)}#conn .lnk{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--sky);cursor:pointer;margin-left:4px}#conn .lnk:hover{text-decoration:underline}#conn .why{margin-top:6px;color:var(--text);line-height:1.5}#conn code{background:var(--panel2);padding:1px 4px;border-radius:4px}
 #tokBox{display:none;gap:6px;margin-top:8px}#tokBox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:12px inherit;font-family:inherit}#tokBox button{border:0;background:var(--lime);border-radius:8px;padding:6px 10px;font:800 12px inherit;font-family:inherit;cursor:pointer}
 #conn .dot{width:9px;height:9px;border-radius:50%;background:var(--warn)}
 #conn.live .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(31,174,108,.16)}
@@ -37,6 +38,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-famil
 #panel::-webkit-scrollbar{width:6px}#panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.7);border-radius:3px}
 h3{margin:0 0 8px;font-size:12.5px;color:var(--text);font-weight:800;display:flex;justify-content:space-between}
 h3 small{font-weight:600;color:var(--dim)}
+h3 .hx{border:0;background:none;padding:0;margin:0;font:inherit;font-size:smaller;font-weight:600;color:var(--dim);cursor:pointer}h3 .hx:hover{color:var(--mute)}
+:focus-visible{outline:3px solid #2b8fd6;outline-offset:2px}
 .row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer}
 .row:hover,.row.sel{background:var(--panel2)}
 .av{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:15px;position:relative}
@@ -75,8 +78,9 @@ h3 small{font-weight:600;color:var(--dim)}
 #toast{position:fixed;left:calc((100% - var(--sw,0px))/2);top:var(--tt,64px);transform:translateX(-50%) translateY(-8px);z-index:8;background:#2a2e45;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;transition:opacity .5s}
-#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#a8dff5,#5fbfe8);color:#fff;font-size:18px;font-weight:800;text-shadow:0 2px 8px rgba(0,60,120,.3);transition:opacity .7s}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:linear-gradient(#a8dff5,#5fbfe8);color:#fff;font-size:18px;font-weight:800;text-shadow:0 2px 8px rgba(0,60,120,.3);transition:opacity .7s}
 #loading.out{opacity:0;pointer-events:none}
+#loading small{display:block;margin-top:10px;font-size:13px;font-weight:700;opacity:.92}#loading a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 /* 휴대폰·태블릿: 화면 확대·당겨서 새로고침 막기, 터치 크기 키우기 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 html,body{overscroll-behavior:none}
@@ -93,7 +97,7 @@ button,a,.st.btn,.row{-webkit-tap-highlight-color:transparent;touch-action:manip
  .go{min-height:42px}
  .gh{width:36px;height:36px}
  .ghl a{padding:9px 11px}
- h3 small[id]{padding:10px 12px;margin:-10px -12px -10px 0}
+ h3 small[id],h3 .hx{padding:10px 12px;margin:-10px -12px -10px 0}
  #toast{top:var(--tt,64px);left:calc((100% - var(--sw,0px))/2)}
 }
 /* 넓게 보기: 메뉴를 모두 숨기고 도시만. 왼쪽 아래 '메뉴' 버튼으로 되돌린다 */
@@ -155,7 +159,7 @@ body.dz[data-ui=""] #toast{top:calc(var(--tt,64px) + 68px)}
  .tb{flex:none}
  /* 한 줄 도구: 넓게 보기·재난을 앞쪽으로, 회전은 두 손가락으로도 되니 맨 뒤로 */
  #tImm{order:-3}#tTour{order:-2}#tDis{order:-1}#tRotL,#tRotR{order:1}
- h3 small{font-size:11.5px}.bd{font-size:11px}
+ h3 small,h3 .hx{font-size:11.5px}.bd{font-size:11px}
  #toast{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - var(--sw,0px) - 32px);border-radius:16px;line-height:1.4;transform:translateX(-50%) translateY(8px)}
  #toast.show{transform:translateX(-50%) translateY(0)}
 }
@@ -164,30 +168,33 @@ body.dz[data-ui=""] #toast{top:calc(var(--tt,64px) + 68px)}
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
 </script>
 <script>
-/* three.js 를 못 불러오거나 WebGL 이 없으면 예전 2D 화면으로 */
-setTimeout(function(){if(!window.__townBoot)location.replace('2d.html'+location.search+location.hash)},15000);
+/* three.js 를 못 불러오거나 WebGL 이 없으면 예전 2D 화면으로.
+   CDN이 막혀 모듈을 못 받으면 오류가 곧바로 나므로 15초를 기다리지 않고 바로 넘어간다(느린 망은 15초 뒤) */
+function to2D(){if(!window.__townBoot&&!window.__to2d){window.__to2d=1;location.replace('2d.html'+location.search+location.hash)}}
+setTimeout(to2D,15000);
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&t.type==='module')to2D()},true);
 </script>
 </head>
 <body>
-<canvas id="cv"></canvas>
+<canvas id="cv" role="img" aria-label="저장소 건물과 에이전트가 움직이는 3D 코드 시티 화면"></canvas>
 <canvas id="ov"></canvas>
-<div id="loading">🏗 3D 도시를 짓는 중…</div>
+<div id="loading"><div>🏗 3D 도시를 짓는 중…<small>느리면 2D 화면으로 넘어가요 · <a href="2d.html" onclick="this.href='2d.html'+location.search+location.hash">지금 2D로 보기</a></small></div></div>
 <div id="hdr">
  <div class="brand">AGENT TOWN · 3D</div>
- <div class="ttl"><b id="ttl">코드 마을</b><span id="sub"></span></div>
+ <div class="ttl"><b id="ttl">코드 시티</b><span id="sub"></span></div>
  <div id="stats"></div>
 </div>
 <button id="back" aria-label="마을로 돌아가기" title="마을로 돌아가기 (Esc)"><b>←</b><span> 마을로 돌아가기</span></button>
 <div id="side">
  <button id="sheetH" aria-label="정보 창 열기·닫기"><span id="sheetT">📋 도시 정보</span><b>▲</b></button>
- <div class="card" id="conn"><div style="display:flex;align-items:center;gap:8px"><span class="dot"></span><span id="connTxt">연결 중…</span><button id="modeBtn" style="display:none"></button></div><div id="tokBox"><input id="tokIn" type="password" placeholder="GitHub 토큰 (선택, 이 브라우저에만 저장)"><button id="tokSave">저장</button></div></div>
+ <div class="card" id="conn"><div style="display:flex;align-items:center;gap:8px"><span class="dot"></span><span id="connTxt">연결 중…</span><button id="modeBtn" style="display:none"></button></div><div id="tokBox"><input id="tokIn" type="password" aria-label="GitHub 토큰" autocomplete="off" placeholder="GitHub 토큰 (선택, 이 브라우저에만 저장)"><button id="tokSave" type="button">저장</button></div></div>
  <div id="panel"></div>
 </div>
 <div id="tools">
  <button class="tb" id="tImm" title="메뉴를 숨기고 도시를 화면 가득 보기 (H)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 넓게 보기</button>
  <button class="tb" id="tTour" title="카메라가 도시를 천천히 돌며 사건을 따라가요 (T)">🎬 투어</button>
- <button class="tb" id="tRotL" title="왼쪽으로 회전 (Q)">⟲</button>
- <button class="tb" id="tRotR" title="오른쪽으로 회전 (E)">⟳</button>
+ <button class="tb" id="tRotL" aria-label="왼쪽으로 회전" title="왼쪽으로 회전 (Q)">⟲</button>
+ <button class="tb" id="tRotR" aria-label="오른쪽으로 회전" title="오른쪽으로 회전 (E)">⟳</button>
  <button class="tb" id="tFw" title="불꽃놀이 쇼 (F)">🎆 불꽃놀이</button>
  <button class="tb" id="tWhale" title="고래 부르기">🐋 고래</button>
  <button class="tb" id="tDis" title="재난 이벤트: 도시의 최첨단 방어 시스템이 막아 내요 (D)">🚨 재난</button>
@@ -198,9 +205,9 @@ setTimeout(function(){if(!window.__townBoot)location.replace('2d.html'+location.
 <div id="ticker"></div>
 <div id="hint">끌어서 이동 · 오른쪽 버튼(또는 Shift)으로 끌면 회전 · 휠로 확대<br>두 번 눌러 전체 보기 · 바다를 누르면 고래가 나와요</div>
 <div id="tip"></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="flash"></div>
-<script type="module">
+<script type="module" onerror="to2D()">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -345,7 +352,7 @@ function tree(c,x,y,kind,sz){sz=sz||1;box(c,x-.08*sz,y-.08*sz,x+.08*sz,y+.08*sz,
    ========================================================= */
 const repos=new Map();      // id -> {id,name,fork,private,pushedAt,lang,desc,url,done}
 const agents=new Map();     // id -> agent
-let logs=[],stats={pushesToday:0},user='',titleTxt='코드 마을',mode='init';
+let logs=[],stats={pushesToday:0},user='',titleTxt='코드 시티',mode='init';
 let view='town',openRepo=null,selAgent=null,hoverBld=null,uiDirty=true;
 const LANG={JavaScript:'#e9c84a',TypeScript:'#3b7fd4',Python:'#3a74b3',HTML:'#e2603c','Jupyter Notebook':'#e07a2f',CSS:'#7b5bb5',Shell:'#7cc457',Java:'#b07219',Vue:'#41b883',Svelte:'#ff3e00',Go:'#00add8',Rust:'#c26d3e',Kotlin:'#a97bff',Dart:'#00b4ab','C#':'#178600','C++':'#f34b7d'};
 const ROOF_FALLBACK=['#d9584a','#3f86d8','#e5a93b','#46a86b','#8a63d2','#e0679b','#2fb3b3','#c9753d'];
@@ -1915,9 +1922,9 @@ function hallBrief(){const today=new Date().toDateString(),L=logs.filter(l=>new 
  return '<div>📦 푸시 '+(stats.pushesToday||0)+' · ✅ 완료 '+cnt('done')+' · 🔀 PR '+cnt('pr')+'</div><div>🚀 배포 비행 '+civic.counts.deploy+' · ❌ 실패 '+cnt('fail')+' · ⚠️ 충돌 '+cnt('conflict')+'</div>'+(top?'<div>🏆 가장 바쁜 곳: <b>'+esc(shortName(top[0]))+'</b> ('+top[1]+'건)</div>':'')+(mvp?'<div>👑 MVP: <b>'+esc(mvp.name)+'</b> · 완료 '+mvp.doneCount+'건</div>':'')}
 /* 건물을 길게 눌렀을 때(터치): 마우스를 올렸을 때의 말풍선 + Ctrl+클릭 GitHub 바로가기를 대신하는 카드 */
 function bldCard(){const r=selBld&&view==='town'&&repos.get(selBld);if(!r)return '';const n=busyCount(r.id);
- return '<div class="card"><h3>'+(n?'🏭 ':'🏠 ')+esc(r.name)+' <small style="cursor:pointer" id="bldClose">닫기</small></h3><div class="det">'+(r.desc?esc(r.desc)+'<br>':'')+(r.lang?esc(r.lang)+' · ':'')+'마지막 푸시 '+ago(r.pushedAt)+(r.fork?' · 포크':'')+(r.private?' · 🔒':'')+
+ return '<div class="card"><h3>'+(n?'🏭 ':'🏠 ')+esc(r.name)+' <button type="button" class="hx" id="bldClose">닫기</button></h3><div class="det">'+(r.desc?esc(r.desc)+'<br>':'')+(r.lang?esc(r.lang)+' · ':'')+'마지막 푸시 '+ago(r.pushedAt)+(r.fork?' · 포크':'')+(r.private?' · 🔒':'')+
   (n?'<div style="margin-top:6px;color:#4f9a2c;font-weight:700">● 에이전트 '+n+'명 작업 중</div>':'')+'</div>'+(GH_OK(r.url)?'<div class="ghl">'+ghA(r.url,'GitHub에서 열기 ↗')+'</div>':'')+'<button class="go" id="bldGo">🏭 안으로 들어가기</button></div>'}
-function facCard(){if(!selFac)return '';const f=selFac;return '<div class="card"><h3>'+f.ic+' '+f.n+' <small style="cursor:pointer" id="facClose">닫기</small></h3><div class="det">'+(f.t==='hall'?hallBrief():esc(FAC_RULE[f.t]||'')+'<div style="margin-top:6px;color:#4f9a2c;font-weight:700">'+esc(facStatus(f))+'</div>')+'</div></div>'}
+function facCard(){if(!selFac)return '';const f=selFac;return '<div class="card"><h3>'+f.ic+' '+f.n+' <button type="button" class="hx" id="facClose">닫기</button></h3><div class="det">'+(f.t==='hall'?hallBrief():esc(FAC_RULE[f.t]||'')+'<div style="margin-top:6px;color:#4f9a2c;font-weight:700">'+esc(facStatus(f))+'</div>')+'</div></div>'}
 function rulesCard(){const c=civic.counts;return '<div class="card"><h3>🗺 도시 규칙 <small>건물을 눌러 보세요</small></h3><div class="det rules">'+
  '<div>✈️ <b>공항</b> 배포 성공 비행 '+c.deploy+' · 휴가·복귀 비행 '+c.vac+' · 🚁 출장 헬기 '+c.trip+'</div>'+
  '<div>🏖 <b>휴양 섬</b> '+vacationMin+'분 넘게 쉰 에이전트의 휴가지</div>'+
@@ -1937,11 +1944,11 @@ let civicReadyAt=0;
    ========================================================= */
 const ST_TXT={working:['작업 중','w'],waiting:['대기','q'],idle:['휴식',''],failed:['실패','x'],done:['완료','']};
 const KIND_TXT={local:'내 PC',actions:'GitHub Actions',cloud:'클라우드',forge:'순찰대 (repo-forge)'};
-function dayChip(){const ph=PHASE[dayPhase()];return '<div class="st btn" id="dayBtn" title="눌러서 낮/노을/밤 바꾸기">'+ph.ico+' '+hhmm(Date.now())+' <em>'+(dayMode==='auto'?'자동':ph.name)+'</em></div>'}
+function dayChip(){const ph=PHASE[dayPhase()];return '<button type="button" class="st btn" id="dayBtn" title="눌러서 낮/노을/밤 바꾸기">'+ph.ico+' '+hhmm(Date.now())+' <em>'+(dayMode==='auto'?'자동':ph.name)+'</em></button>'}
 function stat(col,label,val){return '<div class="st"><i style="background:'+col+'"></i><em>'+label+'</em>'+val+'</div>'}
 /* GitHub 바로가기: 기록·방·에이전트에서 해당 저장소 페이지로 */
 const GH_OK=u=>typeof u==='string'&&/^https:\/\/github\.com\//.test(u);
-const ghA=(u,label,cls)=>'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener">'+label+'</a>';
+const ghA=(u,label,cls,al)=>'<a'+(cls?' class="'+cls+'"':'')+(al?' aria-label="'+esc(al)+'"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener">'+label+'</a>';
 const FEED_GH={push:'/commits',pr:'/pulls',release:'/releases',fail:'/actions',run:'/actions',issue:'/issues',comment:'/issues',star:'/stargazers',create:'/branches',cloud:'/branches',fork:'/forks'};
 function feedUrl(l){if(GH_OK(l.url))return l.url;const r=l.repo&&repos.get(l.repo);if(!r||!GH_OK(r.url))return null;const p=FEED_GH[l.kind];return p!=null?r.url+p:null}
 function feedHTML(list,withRepo){if(!list.length)return '<div class="empty">아직 기록이 없어요.</div>';
@@ -1963,36 +1970,51 @@ function roomCard(){if(!selRoom||view!=='factory'||!ROOMS[selRoom])return '';con
  const here=repoAgents(openRepo).filter(a=>!a.vacation&&a.pos&&roomOf(a)===selRoom);
  const extra=selRoom==='debug'?' · 잡은 버그 '+fac.caught+'마리':selRoom==='approve'?' · 줄 선 에이전트 '+here.length+'명':'';
  const links=r&&GH_OK(r.url)?info[1].map(([l,p])=>ghA(r.url+p,esc(l)+' ↗')).join(''):'<span class="empty">GitHub에 올라가지 않은 로컬 폴더예요.</span>';
- return '<div class="card"><h3>'+R.ic+' '+R.n+' <small style="cursor:pointer" id="roomClose">닫기</small></h3><div class="det">'+esc(info[0])+
+ return '<div class="card"><h3>'+R.ic+' '+R.n+' <button type="button" class="hx" id="roomClose">닫기</button></h3><div class="det">'+esc(info[0])+
   '<div style="margin-top:6px;color:#4f9a2c;font-weight:700">'+(here.length?'지금 '+here.map(a=>esc(a.name)).join(', '):'지금은 비어 있어요')+extra+'</div></div><div class="ghl">'+links+'</div></div>'}
 function agentLinks(a,r){const L=[],base=r&&GH_OK(r.url)?r.url:null,enc=p=>p.split('/').map(encodeURIComponent).join('/');
  if(GH_OK(a.url))L.push(['실행 기록',a.url]);
  if(base&&a.file&&!/^([a-z]:|\/|\.\.)/i.test(a.file))L.push(['보고 있는 파일',base+'/blob/HEAD/'+enc(a.file)]);
  const br=a.kind==='cloud'&&(String(a.id).match(/^cloud:[^:]+:(.+)$/)||[])[1];if(base&&br&&!/^\d+$/.test(br))L.push(['브랜치 '+br,base+'/tree/'+enc(br)]);
  return L.length?'<div class="ghl">'+L.map(([l,u])=>ghA(u,esc(l)+' ↗')).join('')+'</div>':''}
+/* 사이드바·머리말 다시 그리기. 같은 내용이면 DOM을 갈지 않고(누르는 도중 요소가 바뀌면 클릭이 씹힌다),
+   바꿀 때는 포커스를 같은 요소로 되돌린다. 누르고 있는 동안과 뗀 뒤 0.3초는 다시 그리기를 미룬다 */
+const _uiH=new WeakMap();
+function setHTML(el,html){if(_uiH.get(el)===html)return;const ae=document.activeElement;let key=null,idx=0;
+ if(ae&&ae!==el&&el.contains(ae)){key=ae.id?'#'+CSS.escape(ae.id):ae.dataset.repo!=null?'[data-repo="'+CSS.escape(ae.dataset.repo)+'"]':ae.dataset.agent!=null?'[data-agent="'+CSS.escape(ae.dataset.agent)+'"]':ae.getAttribute('href')?'a[href="'+CSS.escape(ae.getAttribute('href'))+'"]':null;
+  if(key)idx=Math.max(0,[...el.querySelectorAll(key)].indexOf(ae))}
+ el.innerHTML=html;_uiH.set(el,html);
+ if(key){const n=el.querySelectorAll(key);const t=n[idx]||n[0];if(t)t.focus({preventScroll:true})}}
+let uiHold=0,uiHoldUntil=0;
+['side','hdr'].forEach(id=>$(id).addEventListener('pointerdown',()=>{uiHold=performance.now()},true));
+const uiRelease=()=>{if(uiHold){uiHold=0;uiHoldUntil=performance.now()+300}};
+addEventListener('pointerup',uiRelease,true);addEventListener('pointercancel',uiRelease,true);
+const uiHeld=t=>(uiHold&&t-uiHold<5000)||t<uiHoldUntil;
+/* 키보드: 저장소·에이전트 행은 Enter·Space로 누른 것과 같게 */
+$('panel').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const row=e.target.closest&&e.target.closest('.row[role="button"]');if(!row||row!==e.target)return;e.preventDefault();row.click()});
 function renderUI(){const all=[...agents.values()];const working=all.filter(a=>a.status==='working').length,waiting=all.filter(a=>a.status==='waiting').length;
- const tk=$('ticker');if(logs[0])tk.innerHTML='<time>'+hhmm(logs[0].t)+'</time>'+(logs[0].repo?esc(shortName(logs[0].repo))+' · ':'')+esc(logs[0].text);
+ const tk=$('ticker');if(logs[0])setHTML(tk,'<time>'+hhmm(logs[0].t)+'</time>'+(logs[0].repo?esc(shortName(logs[0].repo))+' · ':'')+esc(logs[0].text));
  $('back').style.display=view==='factory'?'block':'none';
  if(view==='town'){$('ttl').textContent=titleTxt;$('sub').textContent=user?'github.com/'+user:'';
   const busyRepos=new Set(all.filter(a=>a.status==='working'||a.status==='waiting').map(a=>a.repo));
-  $('stats').innerHTML=dayChip()+wxChip()+stat('#9da3c2','저장소',repos.size)+stat('#c6f432','바쁜 곳',busyRepos.size)+stat('#3ddc84','일하는 에이전트',working)+stat('#ffb020','대기',waiting)+stat('#38bdf8','오늘 푸시',stats.pushesToday||0);
+  setHTML($('stats'),dayChip()+wxChip()+stat('#9da3c2','저장소',repos.size)+stat('#c6f432','바쁜 곳',busyRepos.size)+stat('#3ddc84','일하는 에이전트',working)+stat('#ffb020','대기',waiting)+stat('#38bdf8','오늘 푸시',stats.pushesToday||0));
   const list=[...repos.values()].map(r=>({r,n:busyCount(r.id),a:repoAgents(r.id)})).sort((x,y)=>(y.n-x.n)||(y.r.pushedAt-x.r.pushedAt)).slice(0,10);
   $('sheetT').textContent=selBld&&repos.get(selBld)?'🏠 '+repos.get(selBld).name:selFac?selFac.ic+' '+selFac.n:'📋 바쁜 저장소 · 도시 정보';
-  $('panel').innerHTML=bldCard()+facCard()+'<div class="card"><h3>지금 바쁜 저장소 <small>눌러서 들어가기</small></h3>'+list.map(({r,n,a})=>{
+  setHTML($('panel'),bldCard()+facCard()+'<div class="card"><h3>지금 바쁜 저장소 <small>눌러서 들어가기</small></h3>'+list.map(({r,n,a})=>{
     const w=a.find(x=>x.status==='working');const sub=n?(n+'명 · '+(w?ROOMS[roomOf(w)].n+'에서 '+(w.detail||''):'대기 중')):'마지막 푸시 '+ago(r.pushedAt);
-    return '<div class="row" data-repo="'+esc(r.id)+'"><div class="av bld" style="background:'+roofColor(r)+'">'+(n?'🏭':'🏠')+'</div><div class="rt"><b>'+esc(r.name)+'</b><span>'+esc(sub)+'</span></div>'+(n?'<span class="bd w">'+n+'</span>':'')+(GH_OK(r.url)?ghA(r.url,'↗','gh'):'')+'</div>'}).join('')+'</div>'+
-   forgeCard()+rulesCard()+funCard(true)+'<div class="card"><h3>최근 활동</h3><div class="feed">'+feedHTML(logs.slice(0,14),true)+'</div></div>'}
+    return '<div class="row" data-repo="'+esc(r.id)+'" role="button" tabindex="0"><div class="av bld" style="background:'+roofColor(r)+'">'+(n?'🏭':'🏠')+'</div><div class="rt"><b>'+esc(r.name)+'</b><span>'+esc(sub)+'</span></div>'+(n?'<span class="bd w">'+n+'</span>':'')+(GH_OK(r.url)?ghA(r.url,'↗','gh',r.name+' GitHub에서 열기'):'')+'</div>'}).join('')+'</div>'+
+   forgeCard()+rulesCard()+funCard(true)+'<div class="card"><h3>최근 활동</h3><div class="feed">'+feedHTML(logs.slice(0,14),true)+'</div></div>')}
  else{const r=repos.get(openRepo);if(!r)return;const list=repoAgents(openRepo);$('ttl').textContent=r.name;$('sub').textContent=r.id;
   const w=list.filter(a=>a.status==='working').length,q=list.filter(a=>a.status==='waiting').length;
-  $('stats').innerHTML=dayChip()+wxChip()+stat('#3ddc84','일하는 중',w)+stat('#ffb020','대기',q)+stat('#c6f432','완료',r.done||0)+stat('#9da3c2','에이전트',list.length);
+  setHTML($('stats'),dayChip()+wxChip()+stat('#3ddc84','일하는 중',w)+stat('#ffb020','대기',q)+stat('#c6f432','완료',r.done||0)+stat('#9da3c2','에이전트',list.length));
   const sa=selAgent&&agents.get(selAgent);
   $('sheetT').textContent=sa?'🤖 '+sa.name:selRoom&&ROOMS[selRoom]?ROOMS[selRoom].ic+' '+ROOMS[selRoom].n:'🏭 '+r.name+' · GitHub · 에이전트 '+list.length+'명';
-  $('panel').innerHTML=roomCard()+'<div class="card repoHead"><b>'+esc(r.name)+'</b><p>'+(r.desc?esc(r.desc):'설명 없음')+'<br>'+(r.lang?esc(r.lang)+' · ':'')+'마지막 푸시 '+ago(r.pushedAt)+(r.fork?' · 포크':'')+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">GitHub에서 열기 ↗</a></div>'+
+  setHTML($('panel'),roomCard()+'<div class="card repoHead"><b>'+esc(r.name)+'</b><p>'+(r.desc?esc(r.desc):'설명 없음')+'<br>'+(r.lang?esc(r.lang)+' · ':'')+'마지막 푸시 '+ago(r.pushedAt)+(r.fork?' · 포크':'')+'</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">GitHub에서 열기 ↗</a></div>'+
    (sa?'<div class="card"><h3>'+esc(sa.name)+' <small>'+KIND_TXT[sa.kind||'local']+'</small></h3><div class="det"><div><span class="k">위치</span>'+ROOMS[roomOf(sa)].n+'</div><div><span class="k">상태</span>'+(ST_TXT[sa.status]||ST_TXT.idle)[0]+'</div>'+(sa.conflict?'<div style="color:#ff5d6c"><span class="k">충돌</span>'+esc(sa.conflict)+'</div>':'')+'</div>'+agentLinks(sa,r)+'<div class="feed" style="margin-top:8px">'+(sa.hist.length?sa.hist.map(h=>'<div><time>'+hhmm(h.t)+'</time>'+esc(h.text)+'</div>').join(''):'<div class="empty">기록 없음</div>')+'</div></div>':'')+
    '<div class="card"><h3>에이전트 <small>'+list.length+'명</small></h3>'+(list.length?list.map(a=>{const st=ST_TXT[a.status]||ST_TXT.idle;
     const pn=a.act&&a.act.partner&&agents.get(a.act.partner);const sub=a.vacation?'🏖 휴양지에서 쉬는 중':a.act?ACT_TXT[a.act.type]+(pn?' · '+esc(pn.name):''):ROOMS[roomOf(a)].n+(a.detail?' · '+esc(a.detail):'');
-    return '<div class="row'+(selAgent===a.id?' sel':'')+'" data-agent="'+esc(a.id)+'"><div class="av" style="background:'+(a.kind==='actions'?'#9aa3b5':a.color)+'"></div><div class="rt"><b>'+(mvpOf(openRepo)===a.id?'👑 ':'')+esc(a.name)+'</b><span>'+sub+'</span></div><span class="bd '+(a.conflict?'x':a.vacation?'v':st[1])+'">'+(a.conflict?'충돌':a.vacation?'휴가':st[0])+'</span></div>'}).join(''):'<div class="empty">지금 이 저장소에서 일하는 에이전트가 없어요. 이 폴더에서 Claude Code를 실행하거나 GitHub Actions가 돌면 여기 나타나요.</div>')+'</div>'+
-   funCard()+'<div class="card"><h3>이 저장소의 활동</h3><div class="feed">'+feedHTML(logs.filter(l=>l.repo===openRepo).slice(0,12),false)+'</div></div>'}
+    return '<div class="row'+(selAgent===a.id?' sel':'')+'" data-agent="'+esc(a.id)+'" role="button" tabindex="0" aria-pressed="'+(selAgent===a.id)+'"><div class="av" style="background:'+(a.kind==='actions'?'#9aa3b5':a.color)+'"></div><div class="rt"><b>'+(mvpOf(openRepo)===a.id?'👑 ':'')+esc(a.name)+'</b><span>'+sub+'</span></div><span class="bd '+(a.conflict?'x':a.vacation?'v':st[1])+'">'+(a.conflict?'충돌':a.vacation?'휴가':st[0])+'</span></div>'}).join(''):'<div class="empty">지금 이 저장소에서 일하는 에이전트가 없어요. 이 폴더에서 Claude Code를 실행하거나 GitHub Actions가 돌면 여기 나타나요.</div>')+'</div>'+
+   funCard()+'<div class="card"><h3>이 저장소의 활동</h3><div class="feed">'+feedHTML(logs.filter(l=>l.repo===openRepo).slice(0,12),false)+'</div></div>')}
  const fcl=$('facClose');if(fcl)fcl.onclick=()=>{selFac=null;uiDirty=true};
  const bcl=$('bldClose');if(bcl)bcl.onclick=()=>{selBld=null;hoverBld=null;uiDirty=true};
  const bgo=$('bldGo');if(bgo)bgo.onclick=()=>{const id=selBld;if(id&&town.map.get(id))enterRepo(id)};
@@ -2009,6 +2031,11 @@ setInterval(()=>{uiDirty=true},15000);
    ========================================================= */
 function setConn(kind,txt){const c=$('conn');c.className='card'+(kind==='live'?' live':'');$('connTxt').innerHTML=txt}
 $('tokSave').onclick=()=>{lsSet('agentTownToken',$('tokIn').value.trim());location.reload()};
+$('tokIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('tokSave').click()}});
+/* 연결 카드의 버튼들(토큰·PC 연결·토큰 지우기·다시 시도) */
+function bindConn(){const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
+ on('tokBtn',()=>{const box=$('tokBox');box.style.display=box.style.display==='flex'?'none':'flex'});on('pcBtn',()=>tryHelperSwitch(true));
+ on('tokClr',()=>{lsSet('agentTownToken','');location.reload()});on('retryBtn',()=>location.reload())}
 /* ---------- 링크 모드: 브라우저가 GitHub 를 직접 읽음 ---------- */
 const DEFAULT_USER='tigerjk9',DEFAULT_TITLE='닷커넥터의 코드 시티';
 function pageUser(){const q=new URLSearchParams(location.search).get('user');if(q)return q;if(location.hostname.endsWith('.github.io'))return location.hostname.split('.')[0];return DEFAULT_USER}
@@ -2044,26 +2071,34 @@ async function ghPollRuns(){const now=Date.now();const list=[...GHB.watch.entrie
    else if(prev==='running'){GHB.runs.set(run.id,'done');const ok=run.conclusion==='success';apply({type:'agent',agent:ok?{id,repo,name,kind:'actions',room:'lounge',status:'idle',detail:'성공'}:{id,repo,name,kind:'actions',room:'verify',status:'failed',detail:run.conclusion||'실패'}});
     ghLog(repo,(ok?'✅ ':'❌ ')+name+' '+(ok?'성공':run.conclusion||'실패'),ok?'done':'fail');if(ok&&/pages|deploy|release|publish/i.test(name))apply({type:'fx',fx:{kind:'rocket',repo}});setTimeout(()=>apply({type:'agent-remove',id}),ok?45000:120000)}
    else if(!prev)GHB.runs.set(run.id,'done')}}catch(e){}}}
-function ghConnText(){const rl=GHB.remain;setConn('live','<b>GitHub 실시간</b> · @'+esc(GHB.user)+' · 남은 요청 '+rl+(GHB.token?' (토큰)':'')+' <span class="lnk" id="tokBtn">토큰</span> <span class="lnk" id="pcBtn">PC 연결</span>');
- const tb=$('tokBtn');if(tb)tb.onclick=()=>{const box=$('tokBox');box.style.display=box.style.display==='flex'?'none':'flex'};const pb=$('pcBtn');if(pb)pb.onclick=()=>tryHelperSwitch(true)}
-async function startGitHubBrowser(u){GHB.user=u;GHB.token=lsGet('agentTownToken')||'';
+const CONN_BTNS=' <button type="button" class="lnk" id="tokBtn">토큰</button> <button type="button" class="lnk" id="pcBtn">PC 연결</button>';
+function ghConnText(){const rl=GHB.remain;setConn('live','<b>GitHub 실시간</b> · @'+esc(GHB.user)+' · 남은 요청 '+rl+(GHB.token?' (토큰)':'')+CONN_BTNS+
+  (GHB.badTok?'<div class="why">⚠️ 저장된 토큰이 거부돼서 토큰 없이 보고 있어요. <button type="button" class="lnk" id="tokClr">토큰 지우기</button></div>':''));bindConn()}
+async function startGitHubBrowser(u,noTok){GHB.user=u;GHB.token=noTok?'':lsGet('agentTownToken')||'';
  let list=[];for(let page=1;page<=4;page++){const d=await ghGet('/users/'+u+'/repos?per_page=100&sort=pushed&type=owner&page='+page);list.push(...d);if(d.length<100)break}
  mode='github';const rs=list.map(r=>({id:r.full_name,name:r.name,fork:r.fork,private:r.private,pushedAt:Date.parse(r.pushed_at)||0,lang:r.language,desc:r.description||'',url:r.html_url}));
  apply({type:'snapshot',user:u,title:u===DEFAULT_USER?DEFAULT_TITLE:u+'의 코드 시티',repos:rs,agents:[],log:[],stats:{pushesToday:0}});
  await ghPollEvents(true).catch(()=>{});ghPollRuns().catch(()=>{});ghConnText();
  const evEvery=GHB.token?20000:90000,runEvery=GHB.token?30000:60000;
  GHB.timers.push(setInterval(()=>ghPollEvents(false).then(ghConnText).catch(()=>{}),evEvery),setInterval(()=>ghPollRuns().catch(()=>{}),runEvery),setInterval(()=>tryHelperSwitch(false),60000))}
-async function tryHelperSwitch(manual){const j=await tryState(HELPER);if(j){GHB.timers.forEach(clearInterval);GHB.timers=[];useHelper(HELPER,j)}else if(manual){setConn('live','<b>GitHub 실시간</b> · PC 도우미를 찾지 못했어요. PC에서 <code>start-agent-town</code>을 실행해 주세요. <span class="lnk" id="tokBtn">토큰</span> <span class="lnk" id="pcBtn">PC 연결</span>');setTimeout(ghConnText,6000)}}
+async function tryHelperSwitch(manual){const j=await tryState(HELPER);if(j){GHB.timers.forEach(clearInterval);GHB.timers=[];useHelper(HELPER,j)}else if(manual){setConn('live','<b>GitHub 실시간</b> · PC 도우미를 찾지 못했어요. PC에서 <code>start-agent-town</code>을 실행해 주세요.'+CONN_BTNS);bindConn();setTimeout(ghConnText,6000)}}
 const HELPER='http://127.0.0.1:4747/';
 async function tryState(base){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),1800);try{const r=await fetch(base+'api/state',{cache:'no-store',signal:ctl.signal});if(!r.ok)return null;const j=await r.json();return j&&j.agentTown?j:null}catch(e){return null}finally{clearTimeout(tm)}}
 function useHelper(base,j){apply(Object.assign({type:'snapshot'},j));mode='live';if(j.vacationMinutes)vacationMin=j.vacationMinutes;
  const info=(base?'내 PC 도우미':'로컬 서버')+' · '+(j.github&&j.github.ok?'GitHub @'+esc(j.user):'GitHub 미연결');setConn('live','<b>실시간 연결됨</b> · '+info);
  const es=new EventSource(base+'api/stream');es.onmessage=e=>{try{apply(JSON.parse(e.data))}catch(_){}};es.onerror=()=>setConn('','<b>연결 끊김</b> · 다시 연결하는 중…');es.onopen=()=>setConn('live','<b>실시간 연결됨</b> · '+info)}
+/* GitHub 조회가 실패한 이유: 아이디 없음 · 토큰 거부 · 요청 한도 · 연결 실패 */
+function ghFailReason(e){const m=String(e&&e.message||e),code=+(m.match(/GitHub (\d+)/)||[])[1]||0;
+ if(m==='rate'||code===429||(code===403&&(GHB.remain===0||!GHB.token)))return 'rate';
+ if(code===401||code===403)return 'token';if(code===404)return 'notfound';return 'net'}
 async function connect(){
  if(location.hash==='#demo'||location.protocol==='file:')return startDemo();
  let j=await tryState('');if(j)return useHelper('',j);
  j=await tryState(HELPER);if(j)return useHelper(HELPER,j);
- try{await startGitHubBrowser(pageUser())}catch(e){startDemo()}}
+ const u=pageUser();
+ try{await startGitHubBrowser(u)}catch(e){const why=ghFailReason(e);
+  if(why==='token'&&GHB.token){try{GHB.badTok=true;await startGitHubBrowser(u,true);ghConnText();toast('🔑 저장된 GitHub 토큰이 거부돼서 토큰 없이 불러왔어요',5200);return}catch(e2){}}
+  startDemo({why,user:u})}}
 
 /* =========================================================
    repo-forge 순찰대: 관제탑(비공개)이 forge-feed 브랜치에 올리는 공개 피드를 읽어
@@ -2107,10 +2142,10 @@ async function forgePoll(){let f;try{const r=await fetch(forgeUrl()+(forgeUrl().
  forgeAgents(c);FORGE.first=false;uiDirty=true}
 function forgeStart(){if(mode==='demo'||FORGE.timer)return;forgePoll();FORGE.timer=setInterval(forgePoll,90000)}
 function forgeCard(){const f=FORGE.feed;if(!f)return '';const s=f.stats||{},tg=s.targets||0,vd=s.visited||0,pct=tg?Math.round(vd/tg*100):0,c=f.current&&FORGE_STAGE[f.current.stage]?f.current:null;
- const now=c?(()=>{const st=FORGE_STAGE[c.stage],id=forgeRepo(c);return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'"':'')+'><div class="av bld" style="background:#ffe1c2">'+st.ic+'</div><div class="rt"><b>'+esc(forgeName(c))+'</b><span>'+st.n+' 단계 · '+esc(c.detail||st.d)+'</span></div><span class="bd w">진행 중</span></div>'})()
+ const now=c?(()=>{const st=FORGE_STAGE[c.stage],id=forgeRepo(c);return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'" role="button" tabindex="0"':'')+'><div class="av bld" style="background:#ffe1c2">'+st.ic+'</div><div class="rt"><b>'+esc(forgeName(c))+'</b><span>'+st.n+' 단계 · '+esc(c.detail||st.d)+'</span></div><span class="bd w">진행 중</span></div>'})()
   :'<div class="empty">지금은 쉬는 중 · 다음 순찰을 기다려요</div>';
  const recent=(f.visits||[]).slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,5).map(v=>{const id=forgeRepo(v),r=FORGE_RES[v.result]||['기록','v'];
-  return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'"':'')+'><div class="rt"><b>'+esc(forgeName(v))+'</b><span>'+ago(Date.parse(v.at))+(v.summary?' · '+esc(v.summary):'')+'</span></div><span class="bd '+r[1]+'">'+r[0]+'</span>'+(GH_OK(v.pr)?ghA(v.pr,'↗','gh'):'')+'</div>'}).join('');
+  return '<div class="row"'+(id&&repos.has(id)?' data-repo="'+esc(id)+'" role="button" tabindex="0"':'')+'><div class="rt"><b>'+esc(forgeName(v))+'</b><span>'+ago(Date.parse(v.at))+(v.summary?' · '+esc(v.summary):'')+'</span></div><span class="bd '+r[1]+'">'+r[0]+'</span>'+(GH_OK(v.pr)?ghA(v.pr,'↗','gh',forgeName(v)+' PR GitHub에서 열기'):'')+'</div>'}).join('');
  const ideas=f.ideas&&f.ideas.items&&f.ideas.items.length?'<div class="det" style="margin-top:8px"><span class="k">아이디어</span>'+f.ideas.items.map(i=>esc(i.name)).join(' · ')+'</div>':'';
  return '<div class="card forge"><h3>🔨 순찰대 <small>repo-forge</small></h3><div class="fbar"><i style="width:'+pct+'%"></i></div>'+
   '<div class="det"><span class="k">한 바퀴</span>'+vd+' / '+tg+'곳 ('+pct+'%) · 병합 '+(s.merged||0)+' · PR '+(s.prOpen||0)+' · 건너뜀 '+(s.skipped||0)+'</div>'+
@@ -2216,10 +2251,12 @@ translator|0|2022-08-31T15:14Z|Python
 currency_converter|0|2022-08-21T16:36Z|Python
 Flask_Webserver|0|2022-08-15T07:36Z|Python`;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function startDemo(){mode='demo';
- const U='tigerjk9';const rs=DEMO_REPOS.split('\n').map(l=>{const [n,f,p,lang,desc]=l.split('|');return{id:U+'/'+n,name:n,fork:f==='1',pushedAt:Date.parse(p.replace('Z',':00Z')),lang:lang||null,desc:desc||'',url:'https://github.com/'+U+'/'+n}});
- apply({type:'snapshot',user:U,title:'닷커넥터의 코드 마을',repos:rs,agents:[],log:[],stats:{pushesToday:2}});
- setConn('','<b>데모 모드</b> · 실제 저장소 이름 + 가짜 활동');
+const DEMO_WHY={notfound:u=>'@'+esc(u)+'를 GitHub에서 찾지 못했어요',token:()=>'저장된 토큰이 거부됐어요',rate:()=>'GitHub 요청 한도를 다 썼어요. 잠시 뒤 다시 열어 주세요',net:()=>'GitHub에 연결하지 못했어요'};
+function startDemo(fail){mode='demo';
+ const U='tigerjk9',other=!!(fail&&fail.user&&fail.user.toLowerCase()!==U);const rs=DEMO_REPOS.split('\n').map(l=>{const [n,f,p,lang,desc]=l.split('|');return{id:U+'/'+n,name:n,fork:f==='1',pushedAt:Date.parse(p.replace('Z',':00Z')),lang:lang||null,desc:desc||'',url:'https://github.com/'+U+'/'+n}});
+ apply({type:'snapshot',user:U,title:other?'코드 시티 데모':'닷커넥터의 코드 시티',repos:rs,agents:[],log:[],stats:{pushesToday:2}});
+ setConn('','<b>데모 모드</b> · 실제 저장소 이름 + 가짜 활동'+(fail?'<div class="why">⚠️ '+(DEMO_WHY[fail.why]||DEMO_WHY.net)(fail.user)+'. 지금은 '+(other?'닷커넥터(@'+U+')의 저장소로 만든 ':'')+'데모를 보여 드려요.'+
+  ' <button type="button" class="lnk" id="retryBtn">다시 시도</button> <button type="button" class="lnk" id="tokBtn">토큰</button>'+(fail.why==='token'?' <button type="button" class="lnk" id="tokClr">토큰 지우기</button>':'')+'</div>':''));bindConn();
  const btn=$('modeBtn');btn.style.display='none';
  const R=n=>U+'/'+n;
  const L=(repo,text,kind)=>apply({type:'log',entry:{t:Date.now(),repo,text,kind}});
@@ -2629,7 +2666,7 @@ const CLD={clear:['#ffffff',6],cloudy:['#dde2e8',10],rain:['#b7c0cc',10],storm:[
 const WXO=['auto','clear','cloudy','fog','dust','snow','rain','storm'];
 let wxMode='auto',wxNext=Date.now()+rand(8,20)*6e4;weather=wxPick();
 const wxIco=w=>w==='clear'&&dayPhase()==='night'?'🌙':WX[w].ico;
-function wxChip(){const w=WX[weather]||WX.clear,au=wxMode==='auto';return '<div class="st btn" id="wxBtn" title="'+(au?'자동 날씨: 오늘 날짜에 맞춰 대전의 계절 날씨를 따라가요. 누르면 날씨를 직접 고를 수 있어요':'직접 고른 날씨예요. 누를 때마다 다음 날씨로 바뀌고, 한 바퀴 돌면 다시 자동이 돼요')+'">'+wxIco(weather)+' '+w.name+' · 대전 '+wxTemp()+'° <em>'+(au?'자동':'수동')+'</em></div>'}
+function wxChip(){const w=WX[weather]||WX.clear,au=wxMode==='auto';return '<button type="button" class="st btn" id="wxBtn" title="'+(au?'자동 날씨: 오늘 날짜에 맞춰 대전의 계절 날씨를 따라가요. 누르면 날씨를 직접 고를 수 있어요':'직접 고른 날씨예요. 누를 때마다 다음 날씨로 바뀌고, 한 바퀴 돌면 다시 자동이 돼요')+'">'+wxIco(weather)+' '+w.name+' · 대전 '+wxTemp()+'° <em>'+(au?'자동':'수동')+'</em></button>'}
 function wxSet(w,quiet){if(!WX[w]||w===weather)return false;const rb=(weather==='rain'||weather==='storm')&&(w==='clear'||w==='cloudy')&&view==='town'&&dayPhase()!=='night';if(rb)rainbow={t0:performance.now(),yaw:cam.yaw};weather=w;uiDirty=true;
  villagers.forEach(v=>{if(Math.random()<.4)say(v,pick(TOWN_LINES[w==='clear'?'day':w]),2600)});if(!quiet)toast(wxIco(w)+' '+WX[w].msg+(rb?' · 무지개!':''));return rb}
 function setWeather(w){if(w==='auto'){wxMode='auto';wxNext=Date.now()+rand(8,20)*6e4;const rb=wxSet(wxPick(),1);toast('🔄 자동 날씨 · 대전 '+(new Date().getMonth()+1)+'월 날씨를 따라가요 · 지금은 '+wxIco(weather)+' '+WX[weather].name+(rb?' · 무지개!':''));uiDirty=true;return}
@@ -2737,7 +2774,7 @@ function frame(t){qTick(t);const dt=Math.min(.05,Math.max(0,(t-lastT)/1000));las
  const d=DPR();ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,VW,VH);
  if(!trans){if(view==='town')townLabels(t);else facLabels(t);skyLabels(t);if(view==='town')disasterLabels(t)} /* 재난 배너는 비행기 현수막 위에 */
  if(trans){const k=clamp((t-trans.t0)/(trans.phase===1?500:600),0,1);const al=trans.phase===1?k:1-k;ctx.fillStyle='rgba(255,255,255,'+(al*.92)+')';ctx.fillRect(0,0,VW,VH)}
- if(uiDirty&&t-lastUI>250){renderUI();lastUI=t;uiDirty=false}
+ if(uiDirty&&t-lastUI>250&&!uiHeld(t)){renderUI();lastUI=t;uiDirty=false}
  if(!booted){booted=true;const ld=$('loading');ld.classList.add('out');setTimeout(()=>ld.remove(),900)}
  requestAnimationFrame(frame)}
 
