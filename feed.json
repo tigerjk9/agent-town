@@ -1,0 +1,250 @@
+{
+ "v": 1,
+ "updated": "2026-12-13T05:47:38+09:00",
+ "stats": {
+  "targets": 108,
+  "visited": 46,
+  "merged": 39,
+  "prOpen": 4,
+  "skipped": 3,
+  "failed": 1
+ },
+ "current": {
+  "stage": "review",
+  "since": "2026-12-13T05:26:39+09:00",
+  "repo": null,
+  "hid": "480e61c40afe"
+ },
+ "visits": [
+  {
+   "at": "2026-12-07T15:53+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/question-lens",
+   "summary": "인큐베이터 독립: 시제품을 빈 공개 저장소 main에 첫 커밋으로 이관(규칙 시험 12개 통과). Pages는 사람이 켜야 함",
+   "pr": null,
+   "scores": null
+  },
+  {
+   "at": "2026-12-07T21:05+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/future-business-card",
+   "summary": "기능: 오류 안내 한국어화·45초 시간 제한·응답 필드 검증·키 헤더 전송·저장/다시 생성 피드백·사진 형식 검사",
+   "pr": "https://github.com/tigerjk9/future-business-card/pull/1",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-08T04:43+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "7f6ba7141750"
+  },
+  {
+   "at": "2026-12-08T11:19+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/life-panorama-studio",
+   "summary": "기능: 재시작 시 이전 결과 섞임·무한 대기·파일 검증·키 헤더·한국어 오류·실패 세대 재시도·빈 ZIP 방지",
+   "pr": "https://github.com/tigerjk9/life-panorama-studio/pull/1",
+   "scores": "3,4,3"
+  },
+  {
+   "at": "2026-12-08T16:18+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/nostalgia-photo-studio",
+   "summary": "기능: 늦은 응답 섞임·90초 제한·업로드 검증·축소·키 헤더·한국어 오류·실패 시대 다시 만들기·빈 ZIP 방지",
+   "pr": "https://github.com/tigerjk9/nostalgia-photo-studio/pull/1",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-08T21:17+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2bb24540c536"
+  },
+  {
+   "at": "2026-12-09T04:08+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "b3c300b03f50"
+  },
+  {
+   "at": "2026-12-09T11:24+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "c1bdb5684163"
+  },
+  {
+   "at": "2026-12-09T15:50+09:00",
+   "result": "skipped",
+   "repo": "tigerjk9/vibecoding-lecture",
+   "summary": "생성물 저장소 — build_lecture_site.js(ppt-automation) 출력이라 직접 고치면 다시 생성할 때 사라짐. 강의 사이트 개선은 ppt-automation 다음 방문 목록에 있음",
+   "pr": null,
+   "scores": null
+  },
+  {
+   "at": "2026-12-09T16:51+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/PDF-Office",
+   "summary": "기능: AI 키 입력 복구·한글 워터마크·틀린 비밀번호 재시도·한국어 오류와 파일별 실패 안내·편집 뒤 선택 유지·pdf.js 워커 로컬 번들·모바일 줌 줄 (검수 1차 FAIL→재검수 PASS)",
+   "pr": "https://github.com/tigerjk9/PDF-Office/pull/1",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-09T21:14+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/malsseum-ui",
+   "summary": "기능: 비SSE·끊긴 응답에서 채팅 멈춤 해소, 오류 한국어 안내 7종·오류 말풍선 Gemini 재전송 차단, 키 안내 문구 사실대로, 종료된 2.0 모델 교체, 390px 넘침·낡은 테스트 정리",
+   "pr": "https://github.com/tigerjk9/malsseum-ui/pull/1",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-10T04:41+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/school-life-record",
+   "summary": "기능: AI 점검 시작 500 해소, 점검 못 한 기록을 '정상'과 분리(검토오류·partial), Gemini 60초 제한·키 오류 즉시 중단·한국어 오류, 빈 교과성적 거부·학년반이력 0건 적재 수정, 숨김 버튼 노출·재구축 오류 수정",
+   "pr": "https://github.com/tigerjk9/school-life-record/pull/2",
+   "scores": "2,3,3"
+  },
+  {
+   "at": "2026-12-10T11:15+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "8768d0b84975"
+  },
+  {
+   "at": "2026-12-10T16:17+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/seoul-citizen-ai-literacy",
+   "summary": "UX: 모바일 상단 바·장 탭(232→55px), 라이트박스·QR 포커스 가두기·복귀, 탭 키보드, 검색 결과 안내 (1차 검수 FAIL→수정 후 PASS)",
+   "pr": "https://github.com/tigerjk9/seoul-citizen-ai-literacy/pull/1",
+   "scores": "4,3,3"
+  },
+  {
+   "at": "2026-12-10T21:08+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/question-teaching-assessment",
+   "summary": "UX: 창 포커스 가두기·복귀, 검색 결과 안내·빈 상태, 슬라이드 로딩·실패 안내, 비밀번호 오류 알림",
+   "pr": "https://github.com/tigerjk9/question-teaching-assessment/pull/1",
+   "scores": "4,4,3"
+  },
+  {
+   "at": "2026-12-11T04:11+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/voyant-tools",
+   "summary": "UX: 키보드 파일 선택·모바일 리더 높이·모델 실패/손상 링크 안내·배너 닫기",
+   "pr": "https://github.com/tigerjk9/voyant-tools/pull/8",
+   "scores": "4,4,3"
+  },
+  {
+   "at": "2026-12-11T11:14+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Educational-handout",
+   "summary": "디자인: 장 페이지 8개 모바일 레이아웃·목차 접기, 가로 스크롤 제거, 검색 16px, 대비·SVG 오류·인쇄 정리",
+   "pr": "https://github.com/tigerjk9/Educational-handout/pull/1",
+   "scores": "4,2,3"
+  },
+  {
+   "at": "2026-12-11T16:08+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Student-Guide-to-Using-Generative-AI",
+   "summary": "기능: 저장소 예외 처리·따옴표 보존·미응답 문항 이동·상담전화 tel 링크·키보드 포커스 유지",
+   "pr": "https://github.com/tigerjk9/Student-Guide-to-Using-Generative-AI/pull/1",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-11T21:17+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/school-lunch-app",
+   "summary": "기능: 응답 꼬임 방지·검색 디바운스, 깨진 저장값 처리, 학교 변경 재조회, NEIS 오류 카드·검색 안내, 주간 재조회·카드→일별, 초기화가 저장값 삭제",
+   "pr": "https://github.com/tigerjk9/school-lunch-app/pull/1",
+   "scores": "2,3,2"
+  },
+  {
+   "at": "2026-12-12T10:48+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/my-slide",
+   "summary": "안정화(UX): 휴대폰 세로 안내·목차/QR 초점 관리·한 번 클릭 창 전환·좁은 화면 막대·단축키 도움말·교사용 README",
+   "pr": "https://github.com/tigerjk9/my-slide/pull/1",
+   "scores": "4,4,3"
+  },
+  {
+   "at": "2026-12-12T11:54+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/justvuild-03-lecture",
+   "summary": "안정화(기능): 모바일 라이트박스 넘침·라이트박스/QR 초점 관리·PDF N쪽 열기·클리커 키·#s12 주소·복사 실패 안내",
+   "pr": "https://github.com/tigerjk9/justvuild-03-lecture/pull/1",
+   "scores": "3,4,3"
+  },
+  {
+   "at": "2026-12-12T13:39+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/book-publisher-workflow",
+   "summary": "안정화(기능): 검증기 --strict 오탐·미탐·트레이스백 정리, 도식 Signal Flow 화살표·내보내기 수정, 테스트 3→11",
+   "pr": "https://github.com/tigerjk9/book-publisher-workflow/pull/2",
+   "scores": "3,4,3"
+  },
+  {
+   "at": "2026-12-12T15:51+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/my-slides",
+   "summary": "안정화(기능): 슬라이드 클릭 후 키·모바일 스와이프·#번호 주소·특수 파일명·설정 파일 처리 수정",
+   "pr": "https://github.com/tigerjk9/my-slides/pull/1",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-12T17:55+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "7451d72da223"
+  },
+  {
+   "at": "2026-12-12T20:00+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "3147c68703cd"
+  },
+  {
+   "at": "2026-12-12T21:46+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "1657604c0119"
+  },
+  {
+   "at": "2026-12-13T00:18+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "c25ca69620e6"
+  },
+  {
+   "at": "2026-12-13T01:26+09:00",
+   "result": "skipped",
+   "repo": null,
+   "hid": "cce119f0993d"
+  },
+  {
+   "at": "2026-12-13T01:36+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "e5415d4de83a"
+  },
+  {
+   "at": "2026-12-13T03:57+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "f94d0cdd2d28"
+  }
+ ],
+ "ideas": {
+  "week": "2026-W49",
+  "items": [
+   {
+    "name": "질문 렌즈"
+   },
+   {
+    "name": "AI 의심 훈련장"
+   },
+   {
+    "name": "한 장 알림장"
+   }
+  ]
+ }
+}
