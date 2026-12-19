@@ -1,0 +1,257 @@
+{
+ "v": 1,
+ "updated": "2026-12-20T04:02:45+09:00",
+ "stats": {
+  "targets": 113,
+  "visited": 113,
+  "merged": 97,
+  "prOpen": 21,
+  "skipped": 8,
+  "failed": 1
+ },
+ "current": null,
+ "visits": [
+  {
+   "at": "2026-12-17T16:21+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/picture_to_drawing",
+   "summary": "안정화(기능): 스크립트 옆 사진·인자, IMREAD_COLOR, 결과 저장, 화면 없는 환경 저장, 트랙바 최소 1·변경 때만 계산·X 닫기·화면 맞춤, README. GTK -1 백엔드 X닫기 잔여 문제로 PR만",
+   "pr": "https://github.com/tigerjk9/picture_to_drawing/pull/1",
+   "scores": "1,2,2"
+  },
+  {
+   "at": "2026-12-17T18:32+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/pyautogui_Kakaotalk_automation",
+   "summary": "안정화(기능): 찾기 대체 순서 복구(useImageNotFoundException False), 못 찾음 한국어 안내, MAX_SEND 5·Ctrl+C·FAILSAFE로 확실히 멈춤, 더블클릭 뒤 2초 대기·macOS command, requirements·README",
+   "pr": "https://github.com/tigerjk9/pyautogui_Kakaotalk_automation/pull/1",
+   "scores": "2,2,2"
+  },
+  {
+   "at": "2026-12-17T19:55+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/tigerjk9-tigerjk9-face-tracing-camera",
+   "summary": "안정화(기능): requirements 버전 고정(Py3.9~3.12), detect_face(frame.copy()), 각도 ±80 제한·변할 때만 전송, 카메라·모터·버전 한국어 안내, ESC 안내·Ctrl+C·종료 정리, README",
+   "pr": "https://github.com/tigerjk9/tigerjk9-tigerjk9-face-tracing-camera/pull/1",
+   "scores": "1,2,2"
+  },
+  {
+   "at": "2026-12-17T22:22+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/pyautogui_automation",
+   "summary": "안정화(기능): 캡처를 스크립트 옆 결과/에 영역만 저장, 화면 밖 좌표면 클릭 전 한국어 안내, 10-1 좌표 찾기 도우미, FailSafe·Ctrl+C 처리, macOS command, 로딩_대기 2초, Pillow 안내·requirements·README",
+   "pr": "https://github.com/tigerjk9/pyautogui_automation/pull/1",
+   "scores": "2,2,2"
+  },
+  {
+   "at": "2026-12-17T23:47+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/translator",
+   "summary": "googletrans 4.0.2 동기 래퍼·스크립트 기준 경로·결과 폴더 저장·README (실제 번역 미확인으로 PR만)",
+   "pr": "https://github.com/tigerjk9/translator/pull/1",
+   "scores": "1,2,2"
+  },
+  {
+   "at": "2026-12-18T01:45+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/currency_converter",
+   "summary": "README·requirements·ECB 실패 시 내장 데이터 대체·스크래핑 한국어 오류 처리·통화 목록 정리",
+   "pr": "https://github.com/tigerjk9/currency_converter/pull/1",
+   "scores": "2,1,1"
+  },
+  {
+   "at": "2026-12-18T03:48+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Flask_Webserver",
+   "summary": "포트 8000·README·requirements·주석 정리·지도 팝업 한 줄 표시·라우트 테스트",
+   "pr": "https://github.com/tigerjk9/Flask_Webserver/pull/1",
+   "scores": "3,2,2"
+  },
+  {
+   "at": "2026-12-18T05:52+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Apple_Orange_Classifier",
+   "summary": "경로·tf_keras로 TM 모델 로드·Pillow LANCZOS/RGB·읽기 쉬운 출력·한국어 오류·README·requirements",
+   "pr": "https://github.com/tigerjk9/Apple_Orange_Classifier/pull/1",
+   "scores": "1,2,2"
+  },
+  {
+   "at": "2026-12-18T07:38+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/QRCODE-Maker",
+   "summary": "스크립트 기준 경로·결과 폴더·안전한 파일 이름·인코딩/빈 줄/실패 처리·저장 안내·README·requirements",
+   "pr": "https://github.com/tigerjk9/QRCODE-Maker/pull/1",
+   "scores": "1,2,2"
+  },
+  {
+   "at": "2026-12-18T09:42+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/python-TTS",
+   "summary": "playsound3 교체·기본 플레이어 대체·3-1 경로·임시 파일 저장으로 예시 보호·한국어 오류·README (실제 음성/재생 미확인으로 PR만)",
+   "pr": "https://github.com/tigerjk9/python-TTS/pull/1",
+   "scores": "1,1,2"
+  },
+  {
+   "at": "2026-12-18T11:44+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Artificial-Intelligence-Differentiating-Apple-Orange",
+   "summary": "안정화(기능): 쌍둥이 저장소 수정 이식(TF2.22+tf_keras·경로·LANCZOS/RGB·자연 정렬·한국어 오류·README) + isdecimal·망가진 설치 안내·16비트 변환·Intel Mac/zip 안내",
+   "pr": "https://github.com/tigerjk9/Artificial-Intelligence-Differentiating-Apple-Orange/pull/1",
+   "scores": "1,1,1"
+  },
+  {
+   "at": "2026-12-18T13:33+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/a-number-guessing-game",
+   "summary": "안정화(UX): 1-3 except ValueError·Ctrl+C/EOF로 '게임을 종료합니다' 후 끝냄(무한 반복 해결), 1~100 범위 안내(횟수 미포함), 띄어쓰기, 1-1 라벨, README",
+   "pr": "https://github.com/tigerjk9/a-number-guessing-game/pull/1",
+   "scores": "3,2,2"
+  },
+  {
+   "at": "2026-12-18T15:49+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/human-detection-in-pictures",
+   "summary": "안정화(디자인): README·requirements·.gitignore + 스크립트 기준 경로·대소문자 무시 glob, trust_repo, 결과를 이미지확인용에 저장, 사람만분류 자동 생성·복사 옵션·덮어쓰기 방지",
+   "pr": "https://github.com/tigerjk9/human-detection-in-pictures/pull/1",
+   "scores": "2,1,2"
+  },
+  {
+   "at": "2026-12-18T17:31+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/python-basic-grammer",
+   "summary": "안정화(디자인): 한국어 README(12개 차례·Colab 링크·실행법·주의 사항), .gitignore, 의도된 오류 칸 3곳 raises-exception 태그(수업 내용 변화 없음)",
+   "pr": "https://github.com/tigerjk9/python-basic-grammer/pull/1",
+   "scores": "3,1,2"
+  },
+  {
+   "at": "2026-12-19T00:28+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "a9d6c19b9a57"
+  },
+  {
+   "at": "2026-12-19T01:32+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Minority-Report",
+   "summary": "안정화(기능): 최신 cvzone(1.5+/2.0)에서 첫 프레임에 멈추던 문제 고침(1.4도 지원), 맨 위 상자 하나만 잡기·잡으면 초록, q/Esc/창 닫기로 끝내기·카메라 놓기·한국어 안내, --camera 옵션, README·requirements·테스트 12개",
+   "pr": "https://github.com/tigerjk9/Minority-Report/pull/3",
+   "scores": "2,3,2"
+  },
+  {
+   "at": "2026-12-19T03:33+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Virtual-Keyboard",
+   "summary": "안정화(기능): 최신 cvzone(1.5+/2.0)에서 첫 프레임에 멈추던 문제 고침(1.4도 지원), 키를 눌렀다 떼기(눌린 채 남지 않게), 한 번 집으면 한 글자(30/45px·3프레임 여유), Esc·창 닫기로 끝내기·--no-send·카메라 안내, README·requirements·테스트 16개",
+   "pr": "https://github.com/tigerjk9/Virtual-Keyboard/pull/1",
+   "scores": "2,3,2"
+  },
+  {
+   "at": "2026-12-19T05:43+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "1657604c0119"
+  },
+  {
+   "at": "2026-12-19T07:44+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/book-publisher-workflow",
+   "summary": "변신 방문: 좁은 화면 세로 도식(글자 5→19px), 검증기 Stages/Next 안내·evidence 문자열·qa 하위 폴더·괄호 자리표시자·산출물 WARNING, SKILL.md python3·README Claude Code 예, 시험 25개",
+   "pr": "https://github.com/tigerjk9/book-publisher-workflow/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-19T09:36+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "7451d72da223"
+  },
+  {
+   "at": "2026-12-19T10:44+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "7451d72da223"
+  },
+  {
+   "at": "2026-12-19T11:50+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/justvuild-03-lecture",
+   "summary": "변신 방문: 폰 상단 메뉴 두 줄·히어로 바로가기, 다크 대비 실패 103→0·섹션 머리 통일, 겹친 창 inert 버그·밝게/어둡게 전환·숫자+Enter·전체 화면, og 절대 URL·새 탭 안내·터치 44px·교사용 README",
+   "pr": "https://github.com/tigerjk9/justvuild-03-lecture/pull/2",
+   "scores": "4.5,4.5,4.5"
+  },
+  {
+   "at": "2026-12-19T13:50+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/my-slide",
+   "summary": "변신 방문: 학부모 배포용 인쇄(A4 가로 5쪽)·QR 크게 보기·숫자 이동, 휴대폰 내려 읽기·태블릿 막대 자동 숨김·목차 닫기, clay 대비 3.95→5.29·favicon·og 메타",
+   "pr": "https://github.com/tigerjk9/my-slide/pull/2",
+   "scores": "5,4.5,5"
+  },
+  {
+   "at": "2026-12-19T16:05+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/my-slides",
+   "summary": "변신 방문: 휴대폰 세로 안내·가로 바 자동 숨김, 44px 버튼·대비, 목차/QR 대화창 접근성, 숫자 이동·도움말, 전체 인쇄, 흰 화면 깜빡임 방지",
+   "pr": "https://github.com/tigerjk9/my-slides/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-19T17:57+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "3147c68703cd"
+  },
+  {
+   "at": "2026-12-19T20:10+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Educational-handout",
+   "summary": "변신 방문: 전체 검색 본문 색인·발췌·콤보박스, 문항 고르기·채점(서술형 보관 안 함), 장 이동 연결, 복사 실패 안내, 모바일 머리말 고정·도식 스크롤, meta/og·favicon",
+   "pr": "https://github.com/tigerjk9/Educational-handout/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-19T21:57+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Student-Guide-to-Using-Generative-AI",
+   "summary": "변신 방문: 44px 모바일 컨트롤·햄버거 Esc/바깥 닫기·sticky 헤더 복구, 영어 aria·대비 36→0, 복사 대체 경로, 약속문 인쇄 활동지",
+   "pr": "https://github.com/tigerjk9/Student-Guide-to-Using-Generative-AI/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T00:42+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/school-lunch-app",
+   "summary": "변신 방문: 알레르기 번호 이름표·내 알레르기, 주간 부분 실패·◀▶·오늘, 대비 AA·44px 헤더, 키보드 검색·모달 접근성, XSS 차단",
+   "pr": "https://github.com/tigerjk9/school-lunch-app/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T01:51+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/AI-style-transfer-studio-1310",
+   "summary": "변신 방문: 키 오류·한도 소진 시 대기열 중단·새 키로 이어 만들기, 결과 그림 키보드·모달 포커스 트랩, 비활성 이유 안내, 대비 AA·터치 44px",
+   "pr": "https://github.com/tigerjk9/AI-style-transfer-studio-1310/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T04:02+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "f94d0cdd2d28"
+  }
+ ],
+ "ideas": {
+  "week": "2026-W51-5",
+  "items": [
+   {
+    "name": "맡김 쪽지"
+   },
+   {
+    "name": "책상 지진계"
+   },
+   {
+    "name": "두 겹 공책"
+   }
+  ]
+ }
+}
