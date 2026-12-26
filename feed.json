@@ -1,0 +1,233 @@
+{
+ "v": 1,
+ "updated": "2026-12-26T16:12:36+09:00",
+ "stats": {
+  "targets": 122,
+  "visited": 116,
+  "merged": 122,
+  "prOpen": 24,
+  "skipped": 8,
+  "failed": 1
+ },
+ "current": null,
+ "visits": [
+  {
+   "at": "2026-12-20T01:51+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/AI-style-transfer-studio-1310",
+   "summary": "변신 방문: 키 오류·한도 소진 시 대기열 중단·새 키로 이어 만들기, 결과 그림 키보드·모달 포커스 트랩, 비활성 이유 안내, 대비 AA·터치 44px",
+   "pr": "https://github.com/tigerjk9/AI-style-transfer-studio-1310/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T04:02+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "f94d0cdd2d28"
+  },
+  {
+   "at": "2026-12-20T05:45+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "18bb15177405"
+  },
+  {
+   "at": "2026-12-20T07:52+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Harness-Engineering",
+   "summary": "변신: 훅 루트 기준 실행·VERDICT 잘림 수정·REJECTED 알림(additionalContext), 읽기 전용 에이전트 tools 제한, pre-commit 안내, 문서 사실 오류 정정, README 구조·husky 안내",
+   "pr": "https://github.com/tigerjk9/Harness-Engineering/pull/2",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T10:30+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "c25ca69620e6"
+  },
+  {
+   "at": "2026-12-20T11:49+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "4eec201764ac"
+  },
+  {
+   "at": "2026-12-20T13:47+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/ai-id-photo-studio",
+   "summary": "변신: 키 오류·한도 시 대기열 중단·새 키 재시도, 같은 사진으로 다시 만들기, 확대 창·카드 키보드 접근성, 사진 선택 경합, 대비 AA·터치 44px·제목 줄바꿈, 키 안내·전송 안내",
+   "pr": "https://github.com/tigerjk9/ai-id-photo-studio/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-20T15:45+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "c2399ca203b4"
+  },
+  {
+   "at": "2026-12-20T17:43+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "f8bac165c915"
+  },
+  {
+   "at": "2026-12-20T19:37+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "e5415d4de83a"
+  },
+  {
+   "at": "2026-12-21T01:52+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/MediaPipe-Minotiry-WepApp",
+   "summary": "변신: 카메라 스트림 1개·프레임 정지 해소·잡기 판정 정규화·실제 카메라 비율·모델 준비 후 시작·한국어 오류 안내·한글 글꼴·접근성",
+   "pr": "https://github.com/tigerjk9/MediaPipe-Minotiry-WepApp/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-21T03:50+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "e4c947820864"
+  },
+  {
+   "at": "2026-12-21T05:48+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/career-photo-studio",
+   "summary": "변신: 키 실행 단위 고정·키 오류 시 대기열 멈춤·업로드 검사 세분화·모달 포커스 트랩·키보드 업로드·대비 AA·44px 버튼·메타",
+   "pr": "https://github.com/tigerjk9/career-photo-studio/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-21T08:15+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/face-emoji-master",
+   "summary": "변신: 탭 이탈 시 카메라 해제·이어하기, 초기화 경합 수정, 점수 완만 감소, debug 패널, aria-live, 모바일 목표 칩, 대비 AA",
+   "pr": "https://github.com/tigerjk9/face-emoji-master/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-21T09:50+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "6f2f57c43ea5"
+  },
+  {
+   "at": "2026-12-21T22:01+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "a808aae582dd"
+  },
+  {
+   "at": "2026-12-22T04:10+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "62ddb9075add"
+  },
+  {
+   "at": "2026-12-22T15:58+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "7baff7b248fb"
+  },
+  {
+   "at": "2026-12-23T04:10+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "7c9ecfc29f48"
+  },
+  {
+   "at": "2026-12-23T15:54+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/PandasAI",
+   "summary": "변신: 2027-01-14 종료되는 모델 교체, 키 없는 AI 답 확인 수업 활동, README. 재검수 FAIL(결제 오류 안내) 뒤 고쳤지만 규칙대로 PR만",
+   "pr": "https://github.com/tigerjk9/PandasAI/pull/2",
+   "scores": "2,2,2"
+  },
+  {
+   "at": "2026-12-23T22:58+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T03:45+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Automation_Smartphone",
+   "summary": "변신: 조용한 실패 없애기, 기기 연결 점검, 화면 크기에 맞춘 탭, 단계 출력, README 체크리스트, 가짜 adb 서버 테스트 22개. 검수 1차 PASS",
+   "pr": "https://github.com/tigerjk9/Automation_Smartphone/pull/2",
+   "scores": "3,3,3"
+  },
+  {
+   "at": "2026-12-24T16:12+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T17:22+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T17:22+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "소개 페이지에 닷타운 3D 마을과 60초 세로 영상, 메뉴 설명 갱신",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/13",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T18:17+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "사용자 승인으로 닷타운 3D 영상·안내 병합",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/13",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T19:14+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "사용자 승인으로 닷타운 소개 글 공개",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/14",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T20:03+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T21:10+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-25T04:21+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Apple_Orange_Classifier",
+   "summary": "변신: 정답률 시험(37-3)·보고서·과일 아닌 사진 활동 추가, 큰 사진·회전 사진 문제 해결, 시험 24개",
+   "pr": "https://github.com/tigerjk9/Apple_Orange_Classifier/pull/3",
+   "scores": "5,4,4"
+  }
+ ],
+ "ideas": {
+  "week": "2026-W52-3",
+  "items": [
+   {
+    "name": "모름 등불"
+   },
+   {
+    "name": "모래 위의 요약"
+   },
+   {
+    "name": "기다림 악보"
+   }
+  ]
+ }
+}
