@@ -1,0 +1,229 @@
+{
+ "v": 1,
+ "updated": "2027-01-03T04:26:41+09:00",
+ "stats": {
+  "targets": 130,
+  "visited": 129,
+  "merged": 127,
+  "prOpen": 42,
+  "skipped": 8,
+  "failed": 1
+ },
+ "current": null,
+ "visits": [
+  {
+   "at": "2026-12-24T17:22+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T17:22+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "소개 페이지에 닷타운 3D 마을과 60초 세로 영상, 메뉴 설명 갱신",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/13",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T18:17+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "사용자 승인으로 닷타운 3D 영상·안내 병합",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/13",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T19:14+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/tigerjk9.github.io",
+   "summary": "사용자 승인으로 닷타운 소개 글 공개",
+   "pr": "https://github.com/tigerjk9/tigerjk9.github.io/pull/14",
+   "scores": null
+  },
+  {
+   "at": "2026-12-24T20:03+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-24T21:10+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-25T04:21+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Apple_Orange_Classifier",
+   "summary": "변신: 정답률 시험(37-3)·보고서·과일 아닌 사진 활동 추가, 큰 사진·회전 사진 문제 해결, 시험 24개",
+   "pr": "https://github.com/tigerjk9/Apple_Orange_Classifier/pull/3",
+   "scores": "5,4,4"
+  },
+  {
+   "at": "2026-12-26T16:21+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "2c9011e9b4ed"
+  },
+  {
+   "at": "2026-12-27T05:07+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/stop-doing-board",
+   "summary": "변신 방문: 되돌리기, 한 장씩 놓기, 선언문 한 장 인쇄, 카드 이름 가림 고침. 1차 검수 불합격 뒤 고쳐 합격. 라이브 배포라 PR만",
+   "pr": "https://github.com/tigerjk9/stop-doing-board/pull/1",
+   "scores": "5,4,4"
+  },
+  {
+   "at": "2026-12-27T18:15+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/voice-pottery",
+   "summary": "변신 방문: 예측하고 빚기, 틀린 견주기 문장과 건반 세기 바로잡기, 빚던 항아리 지키기, 새 판 섞임 고침",
+   "pr": "https://github.com/tigerjk9/voice-pottery/pull/1",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-28T04:08+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Minority-Report",
+   "summary": "변신: 번호 상자를 빈자리에 맞춰 넣는 놀이(예전 방식은 --free), 손 크기에 맞춘 잡기, 밝은 벽에서도 보이는 상자, 화면 안 한국어 안내, 창 X 닫기 오류 고침",
+   "pr": "https://github.com/tigerjk9/Minority-Report/pull/4",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-28T08:11+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "4f22635049e9"
+  },
+  {
+   "at": "2026-12-28T17:25+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Virtual-Keyboard",
+   "summary": "변신: 한글 두벌식과 띄어쓰기·지우기·보내기 켬/끔, 손 크기에 맞춘 누르기, 거울 화면과 반투명 키, 한국어 안내, 창 X 닫기 오류 고침",
+   "pr": "https://github.com/tigerjk9/Virtual-Keyboard/pull/3",
+   "scores": "4,4,4"
+  },
+  {
+   "at": "2026-12-29T04:29+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "1c943c658829"
+  },
+  {
+   "at": "2026-12-29T13:53+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "5a6fd58ccac7"
+  },
+  {
+   "at": "2026-12-29T17:57+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "62ddb9075add"
+  },
+  {
+   "at": "2026-12-29T18:26+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "2d189205a998"
+  },
+  {
+   "at": "2026-12-30T00:42+09:00",
+   "result": "merged",
+   "repo": null,
+   "hid": "1c943c658829"
+  },
+  {
+   "at": "2026-12-30T04:19+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "ea2aecea13a7"
+  },
+  {
+   "at": "2026-12-30T08:31+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "e885c0e43cb3"
+  },
+  {
+   "at": "2026-12-30T11:33+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "5409f8ae9189"
+  },
+  {
+   "at": "2026-12-30T12:24+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "a3176f6d04d5"
+  },
+  {
+   "at": "2026-12-31T06:00+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "824b562e1c77"
+  },
+  {
+   "at": "2026-12-31T10:09+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "5823c86ca6e2"
+  },
+  {
+   "at": "2026-12-31T20:14+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "512c3ee0ecb1"
+  },
+  {
+   "at": "2027-01-01T06:13+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "67655de0335d"
+  },
+  {
+   "at": "2027-01-01T17:58+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "a9d6c19b9a57"
+  },
+  {
+   "at": "2027-01-02T04:43+09:00",
+   "result": "pr-open",
+   "repo": null,
+   "hid": "a44ebc98acf3"
+  },
+  {
+   "at": "2027-01-02T16:42+09:00",
+   "result": "pr-open",
+   "repo": "tigerjk9/model-assembly-shop",
+   "summary": "안정화 방문(기능): 두 창 덮어쓰기, 남은 예시 글, 확인 안 한 링크, 옛 링크 복사, 기준선이 다른 시험 기록을 고침. 검수 PASS, 사용자 승인 대기",
+   "pr": "https://github.com/tigerjk9/model-assembly-shop/pull/8",
+   "scores": "3,5,4"
+  },
+  {
+   "at": "2027-01-03T03:53+09:00",
+   "result": "merged",
+   "repo": "tigerjk9/Flask_Webserver",
+   "summary": "네 번째 걸음(CSV로 대학 찾기, 점 지도)·지도 확대 풀기·README",
+   "pr": "https://github.com/tigerjk9/Flask_Webserver/pull/2",
+   "scores": "4,4,4"
+  }
+ ],
+ "ideas": {
+  "week": "2026-W53-3b",
+  "items": [
+   {
+    "name": "한 반 글꼴"
+   },
+   {
+    "name": "시간 썰기"
+   },
+   {
+    "name": "동갑내기 식탁"
+   }
+  ]
+ }
+}
